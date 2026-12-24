@@ -51,7 +51,8 @@ machine="$(uname -m)"
 | Tool / Flag | Purpose | Used in |
 | ----------- | ------- | ------- |
 | `curl -fsSL url -o file` | `-f` fail on HTTP errors, `-s` silent, `-S` show errors on failure, `-L` follow redirects | `Jenkins.sh`, `agy.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
-| `wget -qO file url` | `-q` quiet, `-O` write output to `file` | `Jenkins.sh` |
+| `wget -qO file` / `wget -qO-` | `-q` quiet, `-O file` writes to `file`, `-O-` streams to stdout (for piping into `gpg --dearmor`) | `Jenkins.sh`, `terraform.sh` |
+| `gpg --yes --dearmor -o file` | Converts ASCII-armored PGP key to binary keyring format for APT `signed-by`; `--yes` overwrites idempotently without prompting | `terraform.sh` |
 | `grep -q` | Quiet mode — prints nothing, signals match via exit code (`0` found, `1` not found) | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
 | `grep -qF` | Quiet + fixed-string match (disables regex so `$`, `.`, `"` are treated literally) | `agy.sh` |
 | `grep -F` | Fixed-string match | `eksctl.sh` |

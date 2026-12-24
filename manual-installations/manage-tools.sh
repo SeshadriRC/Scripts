@@ -13,6 +13,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 INSTALL_ORDER=(
     aws-cli
+    terraform
     docker
     docker-compose
     jenkins
@@ -36,6 +37,7 @@ UNINSTALL_ORDER=(
     eksctl
     docker-compose
     docker
+    terraform
     aws-cli
     uvx
     npm
@@ -181,6 +183,7 @@ list_tools() {
     echo "         AVAILABLE TOOLS"
     echo "======================================"
     echo "  aws-cli         AWS CLI v2"
+    echo "  terraform       HashiCorp Terraform (APT repo)"
     echo "  docker          Docker Engine + CLI + Buildx"
     echo "  docker-compose  Docker Compose v2 plugin"
     echo "  jenkins         Jenkins LTS + OpenJDK 21"

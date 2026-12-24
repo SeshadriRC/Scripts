@@ -48,15 +48,15 @@ tr ' ' '\n' <<< "$groups_list" | grep -qx docker
 | ------------------ | ------- | ------- |
 | `>` | Redirect stdout to a file (overwrites) | `agy.sh` |
 | `>>` | Redirect stdout to a file (appends to `~/.bashrc`) | `agy.sh` |
-| `>/dev/null` | Discard stdout | All except `Ansible.sh` (13 scripts) |
+| `>/dev/null` | Discard stdout | All except `Ansible.sh` (14 scripts) |
 | `2>/dev/null` | Discard stderr | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
-| `2>&1` | Redirect stderr (`2`) to wherever stdout (`1`) is pointing | All except `Ansible.sh` (13 scripts) |
-| `>&2` | Send message to stderr (best practice for `ERROR:` messages) | All except `Ansible.sh` (13 scripts) |
-| `\|` | Pipe — sends stdout of left command to stdin of right command | `eksctl.sh`, `jenkins-docker.sh`, `kubectl.sh` |
+| `2>&1` | Redirect stderr (`2`) to wherever stdout (`1`) is pointing | All except `Ansible.sh` (14 scripts) |
+| `>&2` | Send message to stderr (best practice for `ERROR:` messages) | All except `Ansible.sh` (14 scripts) |
+| `\|` | Pipe — sends stdout of left command to stdin of right command | `eksctl.sh`, `jenkins-docker.sh`, `kubectl.sh`, `terraform.sh` |
 | `<<'EOF'` | **Quoted heredoc** — literal text, no `$var` or `$(...)` expansion | `Jenkins.sh` |
-| `<<EOF` | **Unquoted heredoc** — expands `$var` and `$(...)` inside the block | `docker-compose.sh`, `docker.sh`, `manage-tools.sh` |
+| `<<EOF` | **Unquoted heredoc** — expands `$var` and `$(...)` inside the block | `docker-compose.sh`, `docker.sh`, `manage-tools.sh`, `terraform.sh` |
 | `<<< "$var"` | **Here-string** — feeds a variable directly as stdin without `echo \|` | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
-| `tee file` | Writes stdin to `file` (and stdout). Pair with `sudo tee` because `sudo cmd > file` runs the redirection as your **non-root** user | `Jenkins.sh`, `docker-compose.sh`, `docker.sh` |
+| `tee file` | Writes stdin to `file` (and stdout). Pair with `sudo tee` because `sudo cmd > file` runs the redirection as your **non-root** user | `Jenkins.sh`, `docker-compose.sh`, `docker.sh`, `terraform.sh` |
 
 ### **Classic `sudo` gotcha**
 

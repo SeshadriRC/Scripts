@@ -45,24 +45,24 @@ sudo su -s /bin/bash jenkins -c "docker info >/dev/null"
 
 | Command | Purpose | Used in |
 | ------- | ------- | ------- |
-| `sudo` | Runs a single command with elevated (`root`) privileges | All except `agy.sh` (13 scripts) |
+| `sudo` | Runs a single command with elevated (`root`) privileges | All except `agy.sh` (14 scripts) |
 | `su -s /bin/bash user -c "cmd"` | Executes `cmd` as `user` with an explicit shell (needed for service accounts with `/usr/sbin/nologin`) | `jenkins-docker.sh` |
 | `apt` (`update`, `install`, `remove`, `clean`) | Ubuntu interactive package manager CLI | `Ansible.sh` |
-| `apt-get` (`update`, `install -y`) | Script-friendly package manager CLI with stable output | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
-| `apt-get purge -y` / `autoremove -y --purge` | Removes package, system config files, and orphaned dependencies | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `helm.sh`, `kubectl.sh`, `npm.sh` |
-| `dpkg -s pkg` | Checks exact installation status of a `.deb` package | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
-| `dpkg --print-architecture` | Prints Debian architecture (`amd64` / `arm64`) for APT repo entries | `docker-compose.sh`, `docker.sh` |
+| `apt-get` (`update`, `install -y`) | Script-friendly package manager CLI with stable output | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
+| `apt-get purge -y` / `autoremove -y --purge` | Removes package, system config files, and orphaned dependencies | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `helm.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh` |
+| `dpkg -s pkg` | Checks exact installation status of a `.deb` package | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
+| `dpkg --print-architecture` | Prints Debian architecture (`amd64` / `arm64`) for APT repo entries | `docker-compose.sh`, `docker.sh`, `terraform.sh` |
 | `systemctl enable --now svc` | Enables `svc` at boot **and** starts it immediately (`enable`/`restart` in `Jenkins.sh`) | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
 | `systemctl is-active --quiet svc` | Returns exit code `0` if `svc` is running (no output) | `Jenkins.sh`, `jenkins-docker.sh` |
 | `systemctl list-unit-files svc` | Checks whether a systemd unit exists | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
-| `install -o -g -m src dst` | Copies file (or creates dir with `-d`) setting owner, group, and mode atomically | `Jenkins.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `kind.sh`, `kubectl.sh` |
-| `chmod` | Changes file permissions | `Jenkins.sh`, `agy.sh`, `docker-compose.sh`, `docker.sh`, `helm.sh`, `jenkins-docker.sh`, `uvx.sh` |
+| `install -o -g -m src dst` | Copies file (or creates dir with `-d`) setting owner, group, and mode atomically | `Jenkins.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `kind.sh`, `kubectl.sh`, `terraform.sh` |
+| `chmod` | Changes file permissions | `Jenkins.sh`, `agy.sh`, `docker-compose.sh`, `docker.sh`, `helm.sh`, `jenkins-docker.sh`, `terraform.sh`, `uvx.sh` |
 | `chgrp` | Changes group ownership | `jenkins-docker.sh` |
 | `usermod -aG group user` | **Appends** `user` to supplementary `group` (never omit `-a` — without it, existing groups are wiped!) | `docker.sh`, `jenkins-docker.sh` |
 | `gpasswd -d user group` | Removes `user` from `group` | `jenkins-docker.sh` |
 | `userdel -r` | Deletes a user (with home dir) | `Jenkins.sh` |
 | `groupdel` | Deletes a group | `Jenkins.sh`, `docker.sh` |
-| `rm -f` | Removes files without prompting | `Jenkins.sh`, `agy.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
+| `rm -f` | Removes files without prompting | `Jenkins.sh`, `agy.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
 | `rm -rf` | Removes directories recursively without prompting | `Jenkins.sh`, `agy.sh`, `aws-cli.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
 | `mv` / `touch` | Moves/renames files atomically on the same filesystem / creates an empty file if missing | `agy.sh` |
 

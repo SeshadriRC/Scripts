@@ -50,17 +50,18 @@ fi
 | Command / Flag | Purpose | Used in |
 | -------------- | ------- | ------- |
 | `read -r -p` / `read -p` | Reads one line into `var`. `-r` disables backslash escaping; `-p` shows prompt | `read -r -p` in all except `Ansible.sh` (`read -p` in `Ansible.sh`) |
-| `echo` | Prints text followed by a newline | All 14 scripts |
+| `echo` | Prints text followed by a newline | All 15 scripts |
 | `printf '%s\n' ...` | Predictable, POSIX-safe formatted output (won't interpret `-n` or backslashes) | `manage-tools.sh` |
-| `command -v cmd` | POSIX-standard check for whether `cmd` exists on `PATH` (preferred over `which`) | `agy.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `jenkins-docker.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
+| `command -v cmd` | POSIX-standard check for whether `cmd` exists on `PATH` (preferred over `which`) | `agy.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `jenkins-docker.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
 | `dirname path` | Strips filename, returning the parent directory | `manage-tools.sh` |
-| `basename "$0"` | Strips directory path, returning just the script filename | All except `Ansible.sh` (13 scripts) |
+| `basename "$0"` | Strips directory path, returning just the script filename | All except `Ansible.sh` (14 scripts) |
+| `lsb_release -cs` | Prints the short distribution codename (e.g., `noble`) as a fallback when `/etc/os-release` lacks it | `terraform.sh` |
 | `pwd` | Prints the current working directory | `manage-tools.sh` |
 | `id -u user` / `id -nG user` | Checks user existence / lists group names for `user` | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh`, `manage-tools.sh` |
 | `getent group name` | Looks up group info from NSS (local `/etc/group`, LDAP, etc.) | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
 | `env KEY=VAL cmd` | Runs `cmd` with specified environment variables (useful with `sudo`) | `uvx.sh` |
 | `sleep 2` | Pauses execution for 2 seconds | `Jenkins.sh`, `jenkins-docker.sh` |
-| `true` | Does nothing and returns exit code `0` | All 14 scripts |
+| `true` | Does nothing and returns exit code `0` | All 15 scripts |
 
 ### **Note**
 

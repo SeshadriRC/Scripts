@@ -51,17 +51,17 @@ index=$((index + 1))
 
 | Syntax | Purpose | Used in |
 | ------ | ------- | ------- |
-| `$1` | First positional argument | All except `Ansible.sh` (13 scripts) |
-| `$#` | Number of arguments passed to the script or function | All except `Ansible.sh` (13 scripts) |
-| `"$@"` | All arguments, each preserved as a **separate quoted word** (preferred over `$*`) | `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `uvx.sh` |
+| `$1` | First positional argument | All except `Ansible.sh` (14 scripts) |
+| `$#` | Number of arguments passed to the script or function | All except `Ansible.sh` (14 scripts) |
+| `"$@"` | All arguments, each preserved as a **separate quoted word** (preferred over `$*`) | `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
 | `${arr[*]}` | All array elements joined into a single string (display: `${succeeded[*]:-none}`) | `manage-tools.sh` |
-| `${VAR:-default}` | Uses `default` if `VAR` is unset or empty (essential under `set -u`) | All except `Ansible.sh`, `jenkins-docker.sh` (12 scripts) |
+| `${VAR:-default}` | Uses `default` if `VAR` is unset or empty (essential under `set -u`) | All except `Ansible.sh`, `jenkins-docker.sh` (13 scripts) |
 | `${BASH_SOURCE[0]}` | Path to the current script file (more reliable than `$0` when sourced) | `manage-tools.sh` |
-| `arr=(a b c)` | Defines an indexed array | `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `uvx.sh` |
-| `arr+=("x")` | Appends an element to an array | Same 10 scripts as `arr=(...)` |
-| `"${arr[@]}"` | Expands all array elements safely preserving spaces | Same 10 scripts as `arr=(...)` |
-| `${#arr[@]}` | Number of elements in the array | Same 10 scripts as `arr=(...)` |
-| `$(cmd)` | **Command substitution** — runs `cmd` in a subshell and substitutes its stdout | All except `Ansible.sh` (13 scripts) |
+| `arr=(a b c)` | Defines an indexed array | `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
+| `arr+=("x")` | Appends an element to an array | Same 11 scripts as `arr=(...)` |
+| `"${arr[@]}"` | Expands all array elements safely preserving spaces | Same 11 scripts as `arr=(...)` |
+| `${#arr[@]}` | Number of elements in the array | Same 11 scripts as `arr=(...)` |
+| `$(cmd)` | **Command substitution** — runs `cmd` in a subshell and substitutes its stdout | All except `Ansible.sh` (14 scripts) |
 | `$((expr))` | **Arithmetic expansion** — evaluates integer math (`index + 1`) | `manage-tools.sh` |
 
 ### **Remember**

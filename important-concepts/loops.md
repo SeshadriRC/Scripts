@@ -67,10 +67,10 @@ fi
 
 | Keyword | Purpose | Used in |
 | ------- | ------- | ------- |
-| `while` | Repeats as long as the condition exits `0` | All 14 scripts |
-| `true` | Builtin that always returns exit code `0` (creates an infinite loop with `while true`) | All 14 scripts |
-| `for` / `in` | Iterates over each word/element in a list or array | All except `Ansible.sh` (`in` also in `case ... in` across all 14) |
-| `do` / `done` | Opens and closes a loop body (`for`, `while`, `until`) | All 14 scripts |
+| `while` | Repeats as long as the condition exits `0` | All 15 scripts |
+| `true` | Builtin that always returns exit code `0` (creates an infinite loop with `while true`) | All 15 scripts |
+| `for` / `in` | Iterates over each word/element in a list or array | All except `Ansible.sh` (`in` also in `case ... in` across all 15) |
+| `do` / `done` | Opens and closes a loop body (`for`, `while`, `until`) | All 15 scripts |
 | `{1..30}` | **Brace expansion** — generates numbers `1` through `30` without spawning `seq` | `Jenkins.sh`, `jenkins-docker.sh` |
 | `break` | Exits the nearest enclosing loop immediately | `Jenkins.sh`, `jenkins-docker.sh` |
 | `continue` | Skips the rest of the current iteration and starts the next one | `manage-tools.sh` |

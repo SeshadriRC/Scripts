@@ -60,29 +60,29 @@ fi
 
 | Keyword / Operator | Purpose | Used in |
 | ------------------ | ------- | ------- |
-| `if` / `then` / `fi` | Conditional branch; runs body when exit status is `0` (`fi` closes `if`) | All except `Ansible.sh` (13 scripts) |
+| `if` / `then` / `fi` | Conditional branch; runs body when exit status is `0` (`fi` closes `if`) | All except `Ansible.sh` (14 scripts) |
 | `elif` | Adds another conditional branch if earlier branches were false | `docker-compose.sh` |
 | `else` | Runs when all previous branches were false | `Jenkins.sh`, `docker-compose.sh`, `jenkins-docker.sh`, `manage-tools.sh` |
-| `[[ ... ]]` | Bash extended test command (safer than `[ ... ]`: no word splitting on unquoted variables, supports `&&`/`\|\|` inside) | All except `Ansible.sh` (13 scripts) |
-| `!` | Negates a condition (`if ! command -v aws ...`) | All except `Ansible.sh` (13 scripts) |
-| `&&` | **AND** — runs right side only if left side succeeds (exit code `0`) | `agy.sh`, `aws-cli.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `jenkins-docker.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `uvx.sh` |
+| `[[ ... ]]` | Bash extended test command (safer than `[ ... ]`: no word splitting on unquoted variables, supports `&&`/`\|\|` inside) | All except `Ansible.sh` (14 scripts) |
+| `!` | Negates a condition (`if ! command -v aws ...`) | All except `Ansible.sh` (14 scripts) |
+| `&&` | **AND** — runs right side only if left side succeeds (exit code `0`) | `agy.sh`, `aws-cli.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `jenkins-docker.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
 | `\|\|` | **OR** — runs right side only if left side fails (non-zero exit code) | `Jenkins.sh`, `docker.sh`, `jenkins-docker.sh` |
 
 ### **Test flags used in your scripts**
 
 | Flag | Checks | Used in |
 | ---- | ------ | ------- |
-| `-r file` | File exists and is readable | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
+| `-r file` | File exists and is readable | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
 | `-f file` | Path exists and is a regular file | `agy.sh`, `manage-tools.sh` |
 | `-d dir` | Path exists and is a directory | `agy.sh`, `aws-cli.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
 | `-e path` | Path exists (any type) | `agy.sh` |
 | `-x file` | File exists and is executable | `docker-compose.sh` |
 | `-S path` | Path exists and is a Unix socket (e.g., `/var/run/docker.sock`) | `jenkins-docker.sh` |
 | `-n str` | String is non-empty | `agy.sh`, `aws-cli.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
-| `-z str` | String is empty | `docker-compose.sh`, `docker.sh` |
+| `-z str` | String is empty | `docker-compose.sh`, `docker.sh`, `terraform.sh` |
 | `==` | String equality | `manage-tools.sh` |
-| `!=` | String inequality | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `uvx.sh` |
-| `-gt` | Integer greater-than | All except `Ansible.sh` (13 scripts) |
+| `!=` | String inequality | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `manage-tools.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
+| `-gt` | Integer greater-than | All except `Ansible.sh` (14 scripts) |
 | `-eq` | Integer equal | `manage-tools.sh` |
 
 ### **Remember**

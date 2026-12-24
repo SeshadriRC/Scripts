@@ -31,11 +31,11 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y jenkins
 
 | Keyword / Flag | Purpose | Used in |
 | -------------- | ------- | ------- |
-| `#!/bin/bash` | **Shebang** — tells the OS kernel to execute the file using `/bin/bash` | All scripts except leading blank line in `Ansible.sh` (13 scripts) |
-| `set -e` | **errexit** — exits immediately if a command returns a non-zero exit code | `Ansible.sh` (standalone); part of `-euo pipefail` in the other 13 |
+| `#!/bin/bash` | **Shebang** — tells the OS kernel to execute the file using `/bin/bash` | All scripts except leading blank line in `Ansible.sh` (14 scripts) |
+| `set -e` | **errexit** — exits immediately if a command returns a non-zero exit code | `Ansible.sh` (standalone); part of `-euo pipefail` in the other 14 |
 | `set -u` | **nounset** — treats referencing an unset variable as an error and exits | All except `Ansible.sh` |
 | `set -o pipefail` | Pipeline returns the exit code of the **first failing command**, not just the last command | All except `Ansible.sh` |
-| `DEBIAN_FRONTEND=noninteractive` | Prevents `apt-get` / `dpkg` from blocking on interactive prompts (e.g., timezone, config diffs) | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` |
+| `DEBIAN_FRONTEND=noninteractive` | Prevents `apt-get` / `dpkg` from blocking on interactive prompts (e.g., timezone, config diffs) | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` |
 
 ### **Production gotchas**
 

@@ -74,12 +74,12 @@ export PATH="${HOME}/.local/bin:${PATH}"
 
 | Keyword | Purpose | Used in |
 | ------- | ------- | ------- |
-| `func() { ... }` | Defines a function (must be defined before it is called) | All 14 scripts |
-| `local` | Restricts a variable to the current function scope (prevents clobbering globals) | All except `Ansible.sh` (13 scripts) |
+| `func() { ... }` | Defines a function (must be defined before it is called) | All 15 scripts |
+| `local` | Restricts a variable to the current function scope (prevents clobbering globals) | All except `Ansible.sh` (14 scripts) |
 | `return [code]` | Exits the **current function** with status `code` (`0` = success, `1`–`255` = failure) | `docker-compose.sh`, `docker.sh`, `manage-tools.sh` |
-| `exit [code]` | Exits the **entire script** immediately (`0` = success, `1` = runtime error, `2` = bad CLI usage) | All 14 scripts |
+| `exit [code]` | Exits the **entire script** immediately (`0` = success, `1` = runtime error, `2` = bad CLI usage) | All 15 scripts |
 | `shift` | Drops `$1` and shifts remaining positional arguments left (`$2` → `$1`, `$3` → `$2`, decrements `$#`) | `manage-tools.sh` |
-| `source file` | Executes `file` in the **current shell** (so variables defined inside it persist) | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `uvx.sh` (mentioned in `echo` text in `agy.sh`) |
+| `source file` | Executes `file` in the **current shell** (so variables defined inside it persist) | `Jenkins.sh`, `aws-cli.sh`, `docker-compose.sh`, `docker.sh`, `eksctl.sh`, `helm.sh`, `kind.sh`, `kubectl.sh`, `npm.sh`, `terraform.sh`, `uvx.sh` (mentioned in `echo` text in `agy.sh`) |
 | `export VAR` | Marks a variable as an environment variable inherited by child processes | `agy.sh` |
 
 ### **`return` vs `exit`**
