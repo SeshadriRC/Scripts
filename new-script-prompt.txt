@@ -1,0 +1,1 @@
+I added manual-installations/<script>.sh. Update it to match our repo conventions, document any new concepts with source filenames in important-concepts/, register it in manage-tools.sh, and push to origin/main.
